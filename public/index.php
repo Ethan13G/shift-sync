@@ -61,6 +61,10 @@ renderHeader('Schedule', 'schedule', $weekStart);
     <?php endif; ?>
 </section>
 
+<div class="actions">
+    <a class="button primary" href="export.php?week=<?= $weekParam ?>">Export for Teams</a>
+    <a class="button" href="print.php?week=<?= $weekParam ?>">Print view</a>
+</div>
 
 <section id="schedule" class="table-wrap">
     <table class="schedule">

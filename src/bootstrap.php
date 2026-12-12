@@ -9,3 +9,5 @@ require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/schedule.php';
 require_once __DIR__ . '/checks.php';
+require_once __DIR__ . '/xlsx.php';
+require_once __DIR__ . '/teams_export.php';
