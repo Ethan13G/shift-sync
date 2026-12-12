@@ -6,8 +6,9 @@
 
 **What it does so far:**
 - **Weekly schedule:** add and remove shifts, including overnight shifts, and see each person's paid hours.
+- **Checks:** flags anyone double-booked, scheduled past Ontario's 44-hour overtime line, or booked outside their availability.
 
-Still to come: checks for scheduling mistakes, an export file for Teams, and a print view.
+Still to come: an export file for Teams, and a print view.
 
 **How to run it** (needs PHP 8.0 or newer):
 
@@ -15,7 +16,7 @@ Still to come: checks for scheduling mistakes, an export file for Teams, and a p
 php -S localhost:8000 -t public
 ```
 
-Then open <http://localhost:8000>. The first run creates the database with made-up sample data.
+Then open <http://localhost:8000>. The first run creates the database with made-up sample data. This week has three planted mistakes for the checks to find.
 
 ---
 

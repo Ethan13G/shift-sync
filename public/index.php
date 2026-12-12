@@ -1,5 +1,5 @@
 <?php
-// The weekly schedule: see it, and add and remove shifts.
+// The weekly schedule: see it, add and remove shifts, and see any problems.
 
 declare(strict_types=1);
 require_once __DIR__ . '/../src/bootstrap.php';
@@ -27,6 +27,9 @@ $week = loadWeek($pdo, $weekStart);
 $days = weekDays($weekStart);
 $grid = shiftsByStaffAndDay($week['shifts']);
 $totals = paidMinutesByStaff($week['shifts']);
+$problems = findProblems($week);
+$flaggedShifts = problemShiftIds($problems);
+$overtimeStaff = overtimeStaffIds($problems);
 
 $messages = ['added' => 'Shift added.', 'deleted' => 'Shift removed.'];
 $done = $messages[$_GET['done'] ?? ''] ?? null;
@@ -44,6 +47,19 @@ renderHeader('Schedule', 'schedule', $weekStart);
     <p class="notice ok"><?= h($done) ?></p>
 <?php endif; ?>
 
+<section id="checks" class="panel <?= $problems ? 'bad' : 'good' ?>">
+    <?php if ($problems): ?>
+        <h2><?= count($problems) ?> <?= count($problems) === 1 ? 'problem' : 'problems' ?> to fix before this week goes to Teams</h2>
+        <ul class="problems">
+            <?php foreach ($problems as $problem): ?>
+                <li><span class="tag tag-<?= h($problem['type']) ?>"><?= h($problem['label']) ?></span> <?= h($problem['message']) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php else: ?>
+        <h2>No problems found</h2>
+        <p>Nobody is double-booked, over 44 hours, or scheduled outside their availability. This week is ready to send to Teams.</p>
+    <?php endif; ?>
+</section>
 
 
 <section id="schedule" class="table-wrap">
@@ -65,7 +81,7 @@ renderHeader('Schedule', 'schedule', $weekStart);
                     <?php $isOff = !isset($week['availability'][$id][(int) $day->format('w')]); ?>
                     <td class="<?= $isOff ? 'off' : '' ?>" title="<?= $isOff ? 'Not available this day' : '' ?>">
                         <?php foreach ($grid[$id][$day->format('Y-m-d')] ?? [] as $shift): ?>
-                            <div class="chip">
+                            <div class="chip <?= isset($flaggedShifts[(int) $shift['id']]) ? 'flagged' : '' ?>">
                                 <span><?= h(formatShift($shift)) ?></span>
                                 <form method="post" action="index.php?week=<?= $weekParam ?>">
                                     <input type="hidden" name="action" value="delete">
@@ -76,12 +92,12 @@ renderHeader('Schedule', 'schedule', $weekStart);
                         <?php endforeach; ?>
                     </td>
                 <?php endforeach; ?>
-                <td class="hours"><?= formatHours($totals[$id] ?? 0) ?></td>
+                <td class="hours <?= isset($overtimeStaff[$id]) ? 'over' : '' ?>"><?= formatHours($totals[$id] ?? 0) ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>
     </table>
-    <p class="legend"><span class="swatch off"></span> Not available that day</p>
+    <p class="legend"><span class="swatch off"></span> Not available that day &nbsp; <span class="swatch flagged"></span> Shift with a problem</p>
 </section>
 
 <section id="add" class="panel">
