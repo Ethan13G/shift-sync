@@ -1,0 +1,149 @@
+/* ShiftSync styles */
+
+:root {
+    --ink: #1d2733;
+    --muted: #5d6b7a;
+    --line: #dfe4ea;
+    --bg: #f5f7f9;
+    --card: #ffffff;
+    --accent: #0b6e5f;
+    --accent-dark: #08584c;
+    --chip: #e8f3f0;
+    --chip-line: #bfdcd4;
+    --bad: #b3261e;
+    --bad-bg: #fdeceb;
+    --bad-line: #f2b8b5;
+    --good: #1c6b35;
+    --good-bg: #e7f4ea;
+    --good-line: #b7dcc1;
+    --off: #eef0f3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+}
+
+main { max-width: 1240px; margin: 0 auto; padding: 20px 24px 40px; }
+
+h1 { font-size: 20px; margin: 0; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+a { color: var(--accent); }
+
+/* Top bar */
+.topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 700; font-size: 18px; color: var(--accent); }
+.brand-sub { font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 8px; }
+.topbar nav a {
+    margin-left: 18px; text-decoration: none; color: var(--muted); padding-bottom: 4px;
+}
+.topbar nav a.active { color: var(--ink); border-bottom: 2px solid var(--accent); }
+
+/* Buttons */
+.button {
+    display: inline-block; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); text-decoration: none; font: inherit; cursor: pointer;
+}
+.button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.button.primary:hover { background: var(--accent-dark); }
+.button.ghost { background: transparent; }
+
+.week-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;
+}
+.actions { display: flex; gap: 10px; margin: 16px 0; }
+
+/* Panels and notices */
+.panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px;
+}
+.panel p { margin: 0; }
+.panel.bad { background: var(--bad-bg); border-color: var(--bad-line); }
+.panel.bad h2 { color: var(--bad); }
+.panel.good { background: var(--good-bg); border-color: var(--good-line); }
+.panel.good h2 { color: var(--good); }
+.notice { padding: 8px 12px; border-radius: 6px; margin: 0 0 12px; list-style: none; }
+.notice.ok { background: var(--good-bg); color: var(--good); }
+.notice.bad { background: var(--bad-bg); color: var(--bad); }
+.hint { color: var(--muted); font-size: 13px; margin: 8px 0; }
+
+.problems { margin: 0; padding: 0; list-style: none; }
+.problems li { padding: 5px 0; }
+.tag {
+    display: inline-block; min-width: 108px; padding: 1px 8px; margin-right: 6px; border-radius: 10px;
+    font-size: 12px; font-weight: 600; text-align: center; color: #fff; background: var(--bad);
+}
+.tag-overtime { background: #a4501a; }
+.tag-availability { background: #6b4aa0; }
+
+/* Schedule table */
+.table-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+.schedule th, .schedule td { border: 1px solid var(--line); padding: 6px; vertical-align: top; }
+.schedule thead th { background: #f0f3f6; font-size: 13px; text-align: center; }
+.schedule .date { font-weight: 400; color: var(--muted); }
+.schedule .who { text-align: left; white-space: nowrap; width: 150px; }
+.schedule .dept { font-weight: 400; color: var(--muted); font-size: 12px; }
+.schedule td.off { background: repeating-linear-gradient(135deg, var(--off), var(--off) 6px, #e4e7eb 6px, #e4e7eb 12px); }
+.schedule .hours { text-align: right; white-space: nowrap; width: 90px; }
+.schedule td.over { color: var(--bad); font-weight: 700; background: var(--bad-bg); }
+.schedule.staff td { font-size: 13px; white-space: nowrap; }
+.schedule .email { color: var(--muted); }
+
+.chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    background: var(--chip); border: 1px solid var(--chip-line); border-radius: 5px;
+    padding: 2px 4px 2px 6px; margin-bottom: 4px; font-size: 12px; white-space: nowrap;
+}
+.chip.flagged { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); font-weight: 600; }
+.chip form { margin: 0; }
+.remove {
+    border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 15px; line-height: 1; padding: 0 2px;
+}
+.remove:hover { color: var(--bad); }
+
+.legend { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.swatch { display: inline-block; width: 14px; height: 10px; border: 1px solid var(--line); vertical-align: middle; }
+.swatch.off { background: #e4e7eb; }
+.swatch.flagged { background: var(--bad-bg); border-color: var(--bad); }
+
+/* Add-shift form */
+#add { margin-top: 16px; }
+.add-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.add-form label { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 4px; }
+.add-form label.wide { flex: 1; min-width: 180px; }
+.add-form input, .add-form select {
+    font: inherit; color: var(--ink); padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff;
+}
+.add-form input[type=number] { width: 90px; }
+
+/* Export preview */
+.preview th, .preview td { border: 1px solid var(--line); padding: 5px 7px; font-size: 12px; white-space: nowrap; text-align: left; }
+.preview thead th { background: #e9efe9; }
+
+/* Print view */
+.print-page { background: #fff; }
+.print-tools { display: flex; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid var(--line); }
+.sheet { max-width: 1050px; margin: 20px auto; padding: 0 24px; }
+.sheet h1 { font-size: 22px; }
+.sheet-week { margin: 2px 0 12px; color: #333; }
+.paper th, .paper td { border: 1px solid #555; padding: 5px 6px; font-size: 13px; text-align: center; vertical-align: top; }
+.paper thead th { background: #eee; }
+.paper .who { text-align: left; white-space: nowrap; }
+.paper .dept-row td { text-align: left; font-weight: 700; background: #f6f6f6; }
+.sheet-note { font-size: 12px; color: #555; }
+
+@media print {
+    .print-tools { display: none; }
+    .sheet { margin: 0; padding: 0; max-width: none; }
+    @page { size: landscape; margin: 12mm; }
+}
+
+.footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 0 24px; }
